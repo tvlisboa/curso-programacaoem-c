@@ -28,8 +28,6 @@
     printf("******************************** \n");
     printf("* EXEMPLO 5 - NOTAS ESCOLARES  * \n");
     printf("******************************** \n");
-
-
     printf("INSIRA AS INFORMACOES DOS ALUNOS A SEGUIR \n");
 
     for(i = 0 ; i<4 ; i++){
