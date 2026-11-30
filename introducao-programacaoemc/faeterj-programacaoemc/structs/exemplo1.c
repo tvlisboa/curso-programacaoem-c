@@ -47,5 +47,6 @@ int main(void)
     printf("Valor: %.2lf\n", perfumes.valorPerfume);
     printf("Tamanho: %.2lf\n", perfumes.tamanhoPerfume);
     printf("Quantidade: %d\n", perfumes.qtdPerfume);
+    printf("****************************************** \n");
     return 0;
 }

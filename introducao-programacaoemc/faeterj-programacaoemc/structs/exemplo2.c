@@ -1,22 +1,33 @@
 /**
  * Exemplo 2 - Utilizando Structs aninhados
+ * Utilziacao de structs dentro de structs
  */
 
 #include <stdio.h>
-#include <stdlib.h>
 
+/* funcao para limpar o buffer */
+void limparBuffer(){
+
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+    
+}
+
+/* dados de endereco do usuario */
 struct tp_endereco
 {
     char rua[100];
     char bairro[50];
     char cidade[50];
-    char estado[50];
+    char estado[3];
     int numero;
     int cep;
 };
 
+/* dados de nascimento */
 struct tp_nascimento
 {
+    char localNascimento[100];
     int dia;
     int mes;
     int ano;
@@ -24,18 +35,24 @@ struct tp_nascimento
 
 struct dados_contato
 {
-    int numeroFixo;
-    int numeroMovel;
+    char email[100];
+    char numeroFixo[20];
+    char numeroMovel[20];
 };
 
 /* aninhados - utilizando de outras structs */
 struct cad_cliente
 {
     char nomeCliente[100];
+    char cpfCliente[15];
+    struct dados_contato contatos;
     struct tp_endereco endereco;
     struct tp_nascimento dadosNascimento;
-    struct dados_contato contatos;
-} cad_cliente[2];
+
+};
+
+/* vetor de clientes*/
+struct cad_cliente clientes[2];
 
 int main()
 {
@@ -44,74 +61,103 @@ int main()
 
     printf("************************************ \n");
     printf("*  EXEMPLO 2 - STRUCTS E CADASTRO  * \n");
+    printf("* INSRIA AS INFORMACOES DO CLIENTE * \n");
     printf("************************************ \n");
+
 
     /* dados dos clientes */
     for (i = 0; i < 2; i++)
     {
-        printf("Nome do cliente: ");
+        printf("\n\nNome do cliente: ");
         fflush(stdin);
-        gets(cad_cliente[i].nomeCliente);
+        fgets(clientes[i].nomeCliente, 100, stdin);
 
-        printf("* Telefones uteis* \n");
-        printf("Telefone fixo: ");
-        scanf("%d", &cad_cliente[i].contatos.numeroFixo);
+        printf("\n * Telefones uteis * ");
+        printf("\n Telefone fixo: ");
+        scanf("%d", &clientes[i].contatos.numeroFixo);
 
-        printf("Telefone celular: ");
-        scanf("%d", &cad_cliente[i].contatos.numeroMovel);
+        printf("\n Telefone celular: ");
+        scanf("%d", &clientes[i].contatos.numeroMovel);
 
-        printf("CEP: ");
-        scanf("%d", &cad_cliente[i].endereco.cep);
+        /* limpa o ENTER e deixa os proximos dados serem recebidos*/
+        limparBuffer();
 
-        printf("Informe a rua: ");
+        printf("\n Email principal: ");
         fflush(stdin);
-        gets(cad_cliente[i].endereco.rua);
+        fgets(clientes[i].contatos.email , 100, stdin);
 
-        printf("Numero da casa: ");
-        scanf("%d", &cad_cliente[i].endereco.numero);
+        printf("\n CEP: ");
+        scanf("%d", &clientes[i].endereco.cep);
 
-        printf("Informe o bairro: ");
+        printf("\n Informe a rua: ");
         fflush(stdin);
-        gets(cad_cliente[i].endereco.bairro);
+        fgets(clientes[i].endereco.rua , 100, stdin);
 
-        printf("Cidade: ");
+        /* limpa o ENTER e deixa os proximos dados serem recebidos*/
+        limparBuffer();
+
+        printf("\n Numero da casa: ");
+        scanf("%d", &clientes[i].endereco.numero);
+
+        printf("\n Informe o bairro: ");
         fflush(stdin);
-        gets(cad_cliente[i].endereco.cidade);
+        fgets(clientes[i].endereco.bairro , 50 , stdin);
 
-        printf("Estado: ");
+          /* limpa o ENTER e deixa os proximos dados serem recebidos*/
+        limparBuffer();
+
+        printf("\n Cidade: ");
         fflush(stdin);
-        gets(cad_cliente[i].endereco.estado);
+        fgets(clientes[i].endereco.cidade , 50 , stdin);
 
-        printf("Dia de nascimento: ");
-        scanf("%d", &cad_cliente[i].dadosNascimento.dia);
+        printf("\n Estado: ");
+        fflush(stdin);
+        fgets(clientes[i].endereco.estado , 3 , stdin);
 
-        printf("Mes: ");
-        scanf("%d", &cad_cliente[i].dadosNascimento.mes);
+        /* limpa o ENTER e deixa os proximos dados serem recebidos*/
+        limparBuffer();
 
-        printf("Ano: ");
-        scanf("%d", &cad_cliente[i].dadosNascimento.ano);
+        printf("\n Dia de nascimento: ");
+        scanf("%d", &clientes[i].dadosNascimento.dia);
+
+        printf("\n Mes: ");
+        scanf("%d", &clientes[i].dadosNascimento.mes);
+
+        printf("\n Ano: ");
+        scanf("%d", &clientes[i].dadosNascimento.ano);
+
+        /* limpa o ENTER e deixa os proximos dados serem recebidos*/
+        limparBuffer();
+
+        printf("\n Local de nascimento: ");
+        fflush(stdin);
+        fgets(clientes[i].dadosNascimento.localNascimento , 100, stdin);
         /* fim da coleta de dados cadastrais */
     }
 
     printf("************************************ \n");
     printf("*    DADOS CADASTRAIS DO USUARIO   * \n");
 
+
     /* saida de dados coletadas no cadastro do cliente */
     for (i = 0; i < 2; i++)
     {
-        printf("Nome do usuario: %s\n", cad_cliente[i].nomeCliente);
-        printf("Telefone fixo: %d\n", cad_cliente[i].contatos.numeroFixo);
-        printf("Telefone movel: %d\n", cad_cliente[i].contatos.numeroMovel);
-        printf("CEP: %d\n", cad_cliente[i].endereco.cep);
-        printf("Rua: %s\n", cad_cliente[i].endereco.rua);
-        printf("Numero: %d\n", cad_cliente[i].endereco.numero);
-        printf("Bairro: %s\n", cad_cliente[i].endereco.bairro);
-        printf("Cidade: %s\n", cad_cliente[i].endereco.cidade);
-        printf("Estado: %s\n", cad_cliente[i].endereco.estado);
+        printf("\n Nome do usuario: %s", clientes[i].nomeCliente);
+        printf("\n CPF: %s" , clientes[i].cpfCliente);
+        printf("\n Telefone fixo: %d", clientes[i].contatos.numeroFixo);
+        printf("\n Telefone movel: %d", clientes[i].contatos.numeroMovel);
+        printf("\n Email: %s" , clientes[i].contatos.email);
+        printf("\n CEP: %d", clientes[i].endereco.cep);
+        printf("\n Rua: %s", clientes[i].endereco.rua);
+        printf("\n Numero: %d", clientes[i].endereco.numero);
+        printf("\n Bairro: %s", clientes[i].endereco.bairro);
+        printf("\n Cidade: %s", clientes[i].endereco.cidade);
+        printf("\n Estado: %s", clientes[i].endereco.estado);
 
-        printf("Dia de nascimento: %d\n", cad_cliente[i].dadosNascimento.dia);
-        printf("Mes de nascimento: %d\n", cad_cliente[i].dadosNascimento.mes);
-        printf("Ano de nascimento: %d\n", cad_cliente[i].dadosNascimento.ano);
+        printf("\n Dia de nascimento: %d", clientes[i].dadosNascimento.dia);
+        printf("\n Mes de nascimento: %d", clientes[i].dadosNascimento.mes);
+        printf("\n Ano de nascimento: %d", clientes[i].dadosNascimento.ano);
+        printf("\n Local de nascimento: %s", clientes[i].dadosNascimento.localNascimento);
     }
 
     return 0;
