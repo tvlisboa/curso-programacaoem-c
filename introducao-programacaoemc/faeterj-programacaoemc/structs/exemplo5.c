@@ -6,12 +6,15 @@
  #include <stdio.h>
  #include <stdlib.h>
 
+ typedef double nota;
+ typedef int inteiro;
+
  struct tipo_Aluno
  {
    char nome[100];
-   int matricula;
-   double prova1;
-   double prova2;
+   inteiro matricula;
+   nota prova1;
+   nota prova2;
  };
 
  typedef struct tipo_Aluno tpAluno;
@@ -24,7 +27,7 @@
 
    tpAluno aluno;
    
-   double media = 0;
+   nota media = 0;
 
    printf("* Informe os dados dos alunos a seguir * \n");
    printf("Matricula: ");
