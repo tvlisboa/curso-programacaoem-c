@@ -1,16 +1,18 @@
 /**
  * Exemplo 2 - Utilizando Structs aninhados
  * Utilziacao de structs dentro de structs
+ * Rever os conteudos da STRUCT e SUAS SAIDAS
  */
 
 #include <stdio.h>
 
 /* funcao para limpar o buffer */
-void limparBuffer(){
+void limparBuffer()
+{
 
     int c;
-    while ((c = getchar()) != '\n' && c != EOF);
-    
+    while ((c = getchar()) != '\n' && c != EOF)
+        ;
 }
 
 /* dados de endereco do usuario */
@@ -33,11 +35,22 @@ struct tp_nascimento
     int ano;
 };
 
-struct dados_contato
+/* dados de contato do usuario */
+struct tp_dados_contato
 {
     char email[100];
     char numeroFixo[20];
     char numeroMovel[20];
+};
+
+/* dados bancarios */
+struct tp_dados_bancarios
+{
+    int codigo_banco;
+    int codAgencia;
+    char nomeBanco[100];
+    double saldo[10000];
+    char tipoConta[100];
 };
 
 /* aninhados - utilizando de outras structs */
@@ -45,10 +58,10 @@ struct cad_cliente
 {
     char nomeCliente[100];
     char cpfCliente[15];
-    struct dados_contato contatos;
+    struct tp_dados_contato contatos;
     struct tp_endereco endereco;
     struct tp_nascimento dadosNascimento;
-
+    struct tp_dados_bancarios dadosBancarios;
 };
 
 /* vetor de clientes*/
@@ -63,7 +76,6 @@ int main()
     printf("*  EXEMPLO 2 - STRUCTS E CADASTRO  * \n");
     printf("* INSRIA AS INFORMACOES DO CLIENTE * \n");
     printf("************************************ \n");
-
 
     /* dados dos clientes */
     for (i = 0; i < 2; i++)
@@ -84,14 +96,14 @@ int main()
 
         printf("\n Email principal: ");
         fflush(stdin);
-        fgets(clientes[i].contatos.email , 100, stdin);
+        fgets(clientes[i].contatos.email, 100, stdin);
 
         printf("\n CEP: ");
         scanf("%d", &clientes[i].endereco.cep);
 
         printf("\n Informe a rua: ");
         fflush(stdin);
-        fgets(clientes[i].endereco.rua , 100, stdin);
+        fgets(clientes[i].endereco.rua, 100, stdin);
 
         /* limpa o ENTER e deixa os proximos dados serem recebidos*/
         limparBuffer();
@@ -101,18 +113,18 @@ int main()
 
         printf("\n Informe o bairro: ");
         fflush(stdin);
-        fgets(clientes[i].endereco.bairro , 50 , stdin);
+        fgets(clientes[i].endereco.bairro, 50, stdin);
 
-          /* limpa o ENTER e deixa os proximos dados serem recebidos*/
+        /* limpa o ENTER e deixa os proximos dados serem recebidos*/
         limparBuffer();
 
         printf("\n Cidade: ");
         fflush(stdin);
-        fgets(clientes[i].endereco.cidade , 50 , stdin);
+        fgets(clientes[i].endereco.cidade, 50, stdin);
 
         printf("\n Estado: ");
         fflush(stdin);
-        fgets(clientes[i].endereco.estado , 3 , stdin);
+        fgets(clientes[i].endereco.estado, 3, stdin);
 
         /* limpa o ENTER e deixa os proximos dados serem recebidos*/
         limparBuffer();
@@ -131,22 +143,38 @@ int main()
 
         printf("\n Local de nascimento: ");
         fflush(stdin);
-        fgets(clientes[i].dadosNascimento.localNascimento , 100, stdin);
+        fgets(clientes[i].dadosNascimento.localNascimento, 100, stdin);
+
+        /* novos dados - bancarios */
+        printf("Nome do banco: ");
+        fgets(clientes[i].dadosBancarios.nomeBanco, 100, stdin);
+
+        /* limpa o ENTER e deixa os proximos dados serem recebidos*/
+        limparBuffer();
+
+        printf("Codigo do banco: ");
+        scanf("%d", &clientes[i].dadosBancarios.codigo_banco);
+
+        printf("Numero da agencia: ");
+        scanf("%d", &clientes[i].dadosBancarios.codAgencia);
+
+        printf("Saldo disponivel: ");
+        scanf("%lf", &clientes[i].dadosBancarios.saldo);
+
         /* fim da coleta de dados cadastrais */
     }
 
     printf("************************************ \n");
     printf("*    DADOS CADASTRAIS DO USUARIO   * \n");
 
-
     /* saida de dados coletadas no cadastro do cliente */
     for (i = 0; i < 2; i++)
     {
         printf("\n Nome do usuario: %s", clientes[i].nomeCliente);
-        printf("\n CPF: %s" , clientes[i].cpfCliente);
+        printf("\n CPF: %s", clientes[i].cpfCliente);
         printf("\n Telefone fixo: %d", clientes[i].contatos.numeroFixo);
         printf("\n Telefone movel: %d", clientes[i].contatos.numeroMovel);
-        printf("\n Email: %s" , clientes[i].contatos.email);
+        printf("\n Email: %s", clientes[i].contatos.email);
         printf("\n CEP: %d", clientes[i].endereco.cep);
         printf("\n Rua: %s", clientes[i].endereco.rua);
         printf("\n Numero: %d", clientes[i].endereco.numero);
