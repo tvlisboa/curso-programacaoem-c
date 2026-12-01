@@ -12,9 +12,8 @@
 
     /* entrada de dados do usuario */
     printf("Insira seu nome a seguir:");
-    gets(name);
+    scanf("%c" , name);
     
-
     /* saida de dados na tela*/
     system("cls");
     printf("Nome informado do usuario %s\n" , name);

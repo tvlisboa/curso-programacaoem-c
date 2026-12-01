@@ -85,6 +85,16 @@
         case 2:
             system("cls");
             printf("* CONTAS A RECEBER *\n");
+
+            /**
+             * 1 - Buscar contas
+             *  1.1 - Clientes
+             *  1.2 - Fornecedores
+             *  1.3 - Descricao
+             *  1.4 - Data de Emissao
+             *  1.5 - Titular da Conta
+             *  1.6 - Status
+             */
             break;
 
         case 3:
@@ -103,6 +113,14 @@
         case 4:
             system("cls");
             printf("* EMISSAO DE BOLETOS *\n");
+            /**
+             * 1 - NOVO BOLETO
+             * 2 - CONSULTAR BOLETO
+             * 3 - CADASTRAR BOLETO
+             * 4 - EXCLUIR BOLETO
+             * 9 - MAIS INFORMACOES
+             * 0 - SAIR
+             */
             break;
 
         case 9:

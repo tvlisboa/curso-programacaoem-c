@@ -17,16 +17,16 @@ int main(int argc, char *argv[])
     int age;
 
     printf("Insira seu nome : ");
-    gets(name);
+    scanf("%s" , name );
     system("cls");
 
     printf("Insira sua idade : ");
-    gets(age);
+    scanf("%d" , &age);
     system("cls");
 
     /* imprimi na tela o valor da variavel */
     printf("Seja bem - vindo %s\n" , name , "\n");
-    printf("Idade do usuario %s\n" , age , "\n");
+    printf("Idade do usuario %d\n" , age , "\n");
     system("pause");
     return 0;
 }

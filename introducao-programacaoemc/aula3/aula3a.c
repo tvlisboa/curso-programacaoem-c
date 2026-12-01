@@ -10,7 +10,7 @@ int main(){
     printf("******************************* \n");
     printf("* Insira seus dados a seguir * \n");
     printf("* Nome do usuario: ");
-    gets(name);
+    scanf("%c" , name);
     system("cls");
 
     /* escreve a mensagem na tela */

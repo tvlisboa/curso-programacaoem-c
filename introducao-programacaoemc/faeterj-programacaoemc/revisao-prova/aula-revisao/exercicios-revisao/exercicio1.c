@@ -22,11 +22,12 @@ int main()
   printf("* INFORME 10 NUMEROS A SEGUIR * \n");
 
   /* entrada de dados - 10 numeros inteiros */
-  for (i = 0; i < 10; i++)
-  {
-    printf("Informe o numero %d: ", i);
+  for (i = 0; i < 10; i++) {
+
+    printf("Informe o numero %d: ", i + 1);
     scanf("%d", &numeros[i]);
-    system("clear");
+    system("cls");
+    
   }
 
   /* saida de dados - percorre o vetor e mostra na tela as informacoes */

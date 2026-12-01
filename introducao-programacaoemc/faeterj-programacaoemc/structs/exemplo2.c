@@ -2,6 +2,7 @@
  * Exemplo 2 - Utilizando Structs aninhados
  * Utilziacao de structs dentro de structs
  * Rever os conteudos da STRUCT e SUAS SAIDAS
+ * Converter as saidas para UPPERCASE
  */
 
 #include <stdio.h>
@@ -46,7 +47,7 @@ struct tp_dados_contato
 /* dados bancarios */
 struct tp_dados_bancarios
 {
-    int codigo_banco;
+    int codigoBanco;
     int codAgencia;
     char nomeBanco[100];
     double saldo[10000];
@@ -54,6 +55,13 @@ struct tp_dados_bancarios
 };
 
 /* aninhados - utilizando de outras structs */
+/* a struct cliente - esta aninhando outras structs - como:
+ * contatos
+ * endereco
+ * dados do nascimento
+ * dados bancarios
+ */
+
 struct cad_cliente
 {
     char nomeCliente[100];
@@ -153,7 +161,7 @@ int main()
         limparBuffer();
 
         printf("Codigo do banco: ");
-        scanf("%d", &clientes[i].dadosBancarios.codigo_banco);
+        scanf("%d", &clientes[i].dadosBancarios.codigoBanco);
 
         printf("Numero da agencia: ");
         scanf("%d", &clientes[i].dadosBancarios.codAgencia);
@@ -181,11 +189,20 @@ int main()
         printf("\n Bairro: %s", clientes[i].endereco.bairro);
         printf("\n Cidade: %s", clientes[i].endereco.cidade);
         printf("\n Estado: %s", clientes[i].endereco.estado);
-
+        
+        /* dados de nascimento */
         printf("\n Dia de nascimento: %d", clientes[i].dadosNascimento.dia);
         printf("\n Mes de nascimento: %d", clientes[i].dadosNascimento.mes);
         printf("\n Ano de nascimento: %d", clientes[i].dadosNascimento.ano);
         printf("\n Local de nascimento: %s", clientes[i].dadosNascimento.localNascimento);
+
+        /* dados bancarios */
+        printf("\n Codigo do: %d" , clientes[i].dadosBancarios.codigoBanco);
+        printf("\n Banco: %s:" , clientes[i].dadosBancarios.nomeBanco);
+        printf("\n Codigo da agencia: %d" , clientes[i].dadosBancarios.codAgencia);
+        printf("\n Saldo: %.2lf" , clientes[i].dadosBancarios.saldo);
+        printf("\n Tipo de conta %s" , clientes[i].dadosBancarios.tipoConta);
+        printf("\n");
     }
 
     return 0;
