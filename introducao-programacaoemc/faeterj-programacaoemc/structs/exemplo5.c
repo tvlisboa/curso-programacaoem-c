@@ -8,10 +8,11 @@
 
 typedef double nota;
 typedef int inteiro;
+typedef char texto;
 
 struct tipo_Aluno
 {
-  char nome[100];
+  texto nome[100];
   inteiro matricula;
   nota prova1;
   nota prova2;
@@ -21,6 +22,7 @@ struct tipo_Aluno
 
 /* redefini a strcut para ser chamada como tpaluno*/
 typedef struct tipo_Aluno tpAluno;
+
 int main(void)
 {
 
@@ -29,7 +31,6 @@ int main(void)
   printf("*************************************** \n");
 
   tpAluno aluno;
-
   nota media = 0;
 
   printf("* Informe os dados dos alunos a seguir * \n");
@@ -75,6 +76,7 @@ int main(void)
   }
 
   printf("Matricula: %d\n", aluno.matricula);
+  printf("Nome do aluno: %s\n" , aluno.nome);
   printf("Notas informadas a seguir \n");
   printf("Nota 1: %lf\n", aluno.prova1);
   printf("Nota 2: %lf\n", aluno.prova2);

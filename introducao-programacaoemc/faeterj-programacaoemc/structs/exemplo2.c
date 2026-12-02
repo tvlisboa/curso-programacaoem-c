@@ -1,11 +1,12 @@
 /**
  * Exemplo 2 - Utilizando Structs aninhados
- * Utilziacao de structs dentro de structs
+ * Utilização de structs dentro de structs
  * Rever os conteudos da STRUCT e SUAS SAIDAS
  * Converter as saidas para UPPERCASE
  */
 
 #include <stdio.h>
+#include <ctype.h>
 
 /* funcao para limpar o buffer */
 void limparBuffer()
@@ -14,6 +15,17 @@ void limparBuffer()
     int c;
     while ((c = getchar()) != '\n' && c != EOF)
         ;
+}
+
+/* funcao para converter em uppercase */
+void conversaoUppercase(char *str){
+
+    for(int i = 0 ; str[i] !='\0' ; i++){
+
+        str[i] = toupper((unsigned char)str[i]);
+
+    }
+
 }
 
 /* dados de endereco do usuario */
@@ -73,7 +85,7 @@ struct cad_cliente
 };
 
 /* vetor de clientes*/
-struct cad_cliente clientes[2];
+struct cad_cliente clientes[0];
 
 int main()
 {
@@ -88,89 +100,101 @@ int main()
     /* dados dos clientes */
     for (i = 0; i < 2; i++)
     {
-        printf("\n\nNome do cliente: ");
+        printf("* Nome do cliente: ");
         fflush(stdin);
         fgets(clientes[i].nomeCliente, 100, stdin);
 
-        printf("\n * Telefones uteis * ");
-        printf("\n Telefone fixo: ");
+        printf("* Telefones uteis * ");
+        printf("\n* Telefone fixo: ");
         scanf("%d", &clientes[i].contatos.numeroFixo);
 
-        printf("\n Telefone celular: ");
+        printf("* Telefone celular: ");
         scanf("%d", &clientes[i].contatos.numeroMovel);
 
         /* limpa o ENTER e deixa os proximos dados serem recebidos*/
         limparBuffer();
 
-        printf("\n Email principal: ");
+        printf("* Email principal: ");
         fflush(stdin);
         fgets(clientes[i].contatos.email, 100, stdin);
 
-        printf("\n CEP: ");
+        printf("* CEP: ");
         scanf("%d", &clientes[i].endereco.cep);
 
-        printf("\n Informe a rua: ");
+        printf("* Informe a rua: ");
         fflush(stdin);
         fgets(clientes[i].endereco.rua, 100, stdin);
 
         /* limpa o ENTER e deixa os proximos dados serem recebidos*/
         limparBuffer();
 
-        printf("\n Numero da casa: ");
+        printf("* Numero da casa: ");
         scanf("%d", &clientes[i].endereco.numero);
 
-        printf("\n Informe o bairro: ");
+        printf("* Informe o bairro: ");
         fflush(stdin);
         fgets(clientes[i].endereco.bairro, 50, stdin);
 
         /* limpa o ENTER e deixa os proximos dados serem recebidos*/
         limparBuffer();
 
-        printf("\n Cidade: ");
+        printf("* Cidade: ");
         fflush(stdin);
         fgets(clientes[i].endereco.cidade, 50, stdin);
 
-        printf("\n Estado: ");
+        printf("* Estado: ");
         fflush(stdin);
         fgets(clientes[i].endereco.estado, 3, stdin);
 
         /* limpa o ENTER e deixa os proximos dados serem recebidos*/
         limparBuffer();
 
-        printf("\n Dia de nascimento: ");
+        printf("* Dia de nascimento: ");
         scanf("%d", &clientes[i].dadosNascimento.dia);
 
-        printf("\n Mes: ");
+        printf("* Mes: ");
         scanf("%d", &clientes[i].dadosNascimento.mes);
 
-        printf("\n Ano: ");
+        printf("* Ano: ");
         scanf("%d", &clientes[i].dadosNascimento.ano);
 
         /* limpa o ENTER e deixa os proximos dados serem recebidos*/
         limparBuffer();
 
-        printf("\n Local de nascimento: ");
+        printf("* Local de nascimento: ");
         fflush(stdin);
         fgets(clientes[i].dadosNascimento.localNascimento, 100, stdin);
 
         /* novos dados - bancarios */
-        printf("Nome do banco: ");
+        printf("* Nome do banco: ");
+        fflush(stdin);
         fgets(clientes[i].dadosBancarios.nomeBanco, 100, stdin);
 
         /* limpa o ENTER e deixa os proximos dados serem recebidos*/
         limparBuffer();
 
-        printf("Codigo do banco: ");
+        printf("* Codigo do banco: ");
         scanf("%d", &clientes[i].dadosBancarios.codigoBanco);
 
-        printf("Numero da agencia: ");
+        printf("* Numero da agencia: ");
         scanf("%d", &clientes[i].dadosBancarios.codAgencia);
 
-        printf("Saldo disponivel: ");
+        printf("* Saldo disponivel: ");
         scanf("%lf", &clientes[i].dadosBancarios.saldo);
 
         /* fim da coleta de dados cadastrais */
     }
+
+    /* conversao dos dados para uppercase */
+    conversaoUppercase(clientes[i].nomeCliente);
+    conversaoUppercase(clientes[i].contatos.email);
+    conversaoUppercase(clientes[i].endereco.rua);
+    conversaoUppercase(clientes[i].endereco.bairro);
+    conversaoUppercase(clientes[i].endereco.cidade);
+    conversaoUppercase(clientes[i].endereco.estado);
+    conversaoUppercase(clientes[i].dadosNascimento.localNascimento);
+    conversaoUppercase(clientes[i].dadosBancarios.nomeBanco);
+    
 
     printf("************************************ \n");
     printf("*    DADOS CADASTRAIS DO USUARIO   * \n");

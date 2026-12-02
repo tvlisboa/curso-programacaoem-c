@@ -13,9 +13,10 @@ int main()
 
    /* redefinicao de tipos como a nota - somente renomeia , utilizado com structs */
    typedef double nota;
+   typedef char texto;
 
    /* ao inves de declararmos double - foi nomeado como nota, assim assumindo outra alias*/
-   char nomeALuno[100];
+   texto nomeALuno[100];
    nota prova1;
    nota prova2;
    nota prova3;
@@ -49,6 +50,7 @@ int main()
 
    printf("****************************** \n");
    printf("* DADOS INFORMADOS PELO PROF * \n");
+   printf("* Nome do aluno: %s\n" , nomeALuno);
    printf("* NOTA 1: %.2lf\n", prova1);
    printf("* NOTA 2: %.2lf\n", prova2);
    printf("* NOTA 3: %.2lf\n", prova3);
