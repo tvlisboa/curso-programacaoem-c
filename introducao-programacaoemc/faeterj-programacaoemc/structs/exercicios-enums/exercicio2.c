@@ -14,9 +14,17 @@ int main(){
     printf("* EXERCICIO ENUMS E SWITCH-CASE * \n");
     printf("********************************* \n");
 
-    printf("* CONTEUDO DO ENUM * \n");
+    printf("*            CONTEUDO DO ENUM          * \n");
+    printf("* DIGITE UM NUMERO A SEGUIR ENTR 0 E 6 * \n");
+    scanf("%d" , &dias_da_semana);
 
-    dias_da_semana = 9;
+    while (dias_da_semana<0 || dias_da_semana > 7) {
+        
+        printf(" dados incorretos - tente novamente \n");
+        printf("* DIGITE UM NUMERO A SEGUIR ENTR 0 E 6 * \n");
+        scanf("%d" , &dias_da_semana);
+
+    }
 
     switch (dias_da_semana)
     {
