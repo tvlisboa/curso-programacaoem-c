@@ -10,8 +10,9 @@ Dentro deste repositório será abordado os seguintes conteúdos!
 4. Estruturas Condicionais
 5. Laços de Repetições
 6. Vetores e Matrizes
-7. Funções
-8. Structus
-9. Ponteiros
-10. Arquivos
-11. Estruturas de dados básicos.
+7. Ordenação de vetores
+8. Funções
+9. Structus
+10. Ponteiros
+11. Arquivos
+12. Estruturas de dados básicos.
