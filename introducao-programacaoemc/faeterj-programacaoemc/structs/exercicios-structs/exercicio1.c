@@ -21,6 +21,7 @@
     char nome[100];
     int idade;
     double altura;
+    double peso;
  };
  
 
@@ -42,11 +43,15 @@
     printf("Altura do usuario: ");
     scanf("%lf" , &Pessoa.altura);
 
+    printf("Peso do usuario: ");
+    scanf("%lf" , &Pessoa.nome);
+
     printf("************************************* \n");
     printf("*   DADOS INFORMADOS PELO USUARIO   * \n");
     printf("Nome do usuario: %s\n" , Pessoa.nome);
     printf("Idade do usuario: %d\n" , Pessoa.idade);
     printf("Altura do usuario: %.2lf\n" , Pessoa.altura);
+    printf("Altura do usuario: %.2lf\n" , Pessoa.peso);
     printf("************************************* \n");
     return 0;
  }

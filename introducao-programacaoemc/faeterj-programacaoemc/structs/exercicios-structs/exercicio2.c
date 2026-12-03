@@ -18,9 +18,9 @@
  struct cadastro_Produto
  {
     char nome[100];
-    int codigo;
-    double preco;
+    char codigo[100];
     int quantidade;
+    double preco;
     double valorTotal;
  };
  
@@ -34,7 +34,7 @@
 
     printf("***   PREENCHA OS CAMPOS ABAIXO   *** \n");
     printf("CODIGO DO PRODUTO: ");
-    scanf("%d" , &Produto.codigo);
+    fgets(Produto.codigo , 100 , stdin);
 
     printf("NOME DO PRODUTO: ");
     fgets(Produto.nome, 100 , stdin);
@@ -50,7 +50,7 @@
 
     printf("************************************* \n");
     printf("*         ENTRADA DE ESTOQUE        * \n");
-    printf("CODIGO DO PRODUTO: %d\n" , Produto.codigo);
+    printf("CODIGO DO PRODUTO: %s\n" , Produto.codigo);
     printf("PRODUTO: %s\n" , Produto.nome);
     printf("PRECO: %.2lf\n" , Produto.preco);
     printf("QUANTIDADE: %d\n" , Produto.quantidade);
