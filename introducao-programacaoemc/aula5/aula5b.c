@@ -1,11 +1,11 @@
 /*
-* Crie um algoritmo onde verifique a idade do usuario
-* Solicite o nome do usuario
-* ano de nascimento - ano atual
-* calcule sua idade e mostre na tela
-* apto e inapto a dirigir
-* nao aceite ano de nascimento maior que o ano atual
-*/
+ * Crie um algoritmo onde verifique a idade do usuario
+ * Solicite o nome do usuario
+ * ano de nascimento - ano atual
+ * calcule sua idade e mostre na tela
+ * apto e inapto a dirigir
+ * nao aceite ano de nascimento maior que o ano atual
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,7 +24,7 @@ int main(int argc, char const *argv[])
     printf("* SISTEMA DE TRANSITO UNIFICADO * \n");
     printf("********************************* \n");
     printf("\n");
-    
+
     printf("* Insira as informações do motorista a seguir * \n");
     printf("* NOME DO MOTORISTA: ");
     scanf("%s", nomeMotorista);
@@ -48,25 +48,29 @@ int main(int argc, char const *argv[])
 
     idadeMOtorista = (anoAtual - anoNascimento);
 
-    if(idadeMOtorista>=18){
+    if (idadeMOtorista >= 18)
+    {
         printf("\n");
         printf("Usuario informado - está apto a dirigir \n");
-    }else{
+    }
+    else
+    {
         printf("\n");
         printf("Usuario informado - não está apto a dirigir \n");
     }
-    
+
     /* conversao uppercase */
-    for(int i = 0; nomeMotorista[i]!=0; i++){
+    for (int i = 0; nomeMotorista[i] != 0; i++)
+    {
         nomeMotorista[i] = toupper(nomeMotorista[i]);
     }
-  
+
     /* teste de saida de dados do usuario */
     printf("********************************* \n");
-    printf("* NOME DO MOTORISTA: %s\n" , nomeMotorista);
+    printf("* NOME DO MOTORISTA: %s\n", nomeMotorista);
     printf("* ANO DE NASCIMENTO: %d\n", anoNascimento);
     printf("* ANO ATUAL: %d\n", anoAtual);
-    printf("* IDADE DO MOTORISTA: %d\n " , idadeMOtorista);
+    printf("* IDADE DO MOTORISTA: %d\n ", idadeMOtorista);
     printf("********************************* \n");
     system("pause");
     return 0;

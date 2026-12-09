@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
-int main(){
+int main()
+{
 
     /* variavel que aceita caracteres - delimita o tamanho da variavel */
     char name[50];
@@ -10,11 +10,11 @@ int main(){
     printf("******************************* \n");
     printf("* Insira seus dados a seguir * \n");
     printf("* Nome do usuario: ");
-    scanf("%c" , name);
-    system("cls");
+    scanf("%s", name);
+    system("clear");
 
     /* escreve a mensagem na tela */
-    printf("Seja bem - vindo %s\n" , name);
+    printf("Seja bem - vindo %s\n", name);
     system("pause");
     return 0;
 }

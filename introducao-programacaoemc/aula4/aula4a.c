@@ -14,70 +14,85 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
-int main(int argc, char const *argv[])
+int main()
 {
     int anoNascimento;
     int anoAtual;
     int idade;
-    
+    int saida = 1;
+
     printf("************************************* \n");
     printf("*   EXERCICIO  CALCULADORA  IDADE   * \n");
     printf("************************************* \n");
+    printf("*        PARA SAIR - APERTE 0       * \n");
 
-    printf("* INSIRA OS DADOS DO USUARIO ABAIXO * \n");
-    printf("* Ano de nascimento : ");
-    scanf("%d", &anoNascimento);
+    do
+    {
 
-    printf("* Ano atual : ");
-    scanf("%d", &anoAtual);
-
-    while (anoAtual<anoNascimento) {
-        printf("Dados informados estao incorretos - tente novamente \n");
-
+        printf("* INSIRA OS DADOS DO USUARIO ABAIXO * \n");
         printf("* Ano de nascimento : ");
         scanf("%d", &anoNascimento);
 
         printf("* Ano atual : ");
         scanf("%d", &anoAtual);
-    }
 
-    idade = anoAtual - anoNascimento;
+        /* valida - nao aceitar dados de ano atual menor que o ano de nascimento */
+        while (anoAtual < anoNascimento)
+        {
+            printf("Dados informados estao incorretos - tente novamente \n");
 
-    if (idade>=60) {
-        printf("Ano de nascimento do usuario: %d", anoNascimento);
-        printf("\n");
-        printf("Ano atual: %d", anoAtual);
-        printf("\n");
-        printf("Idade do usuário: %d", idade);
-        printf("\n");
-        printf("Usuário informado é idoso \n");
-    }else if(idade>=18){
-        printf("Ano de nascimento do usuario: %d", anoNascimento);
-        printf("\n");
-        printf("Ano atual: %d", anoAtual);
-        printf("\n");
-        printf("Idade do usuário: %d", idade);
-        printf("\n");
-        printf("Usuário informado é adulto \n");
-    }else if(idade>=16){
-        printf("Ano de nascimento do usuario: %d", anoNascimento);
-        printf("\n");
-        printf("Ano atual: %d", anoAtual);
-        printf("\n");
-        printf("Idade do usuário: %d", idade);
-        printf("\n");
-        printf("Usuário informado é adolescente \n");
-    }else{
-        printf("Ano de nascimento do usuario: %d", anoNascimento);
-        printf("\n");
-        printf("Ano atual: %d", anoAtual);
-        printf("\n");
-        printf("Idade do usuário: %d", idade);
-        printf("\n");
-        printf("Usuário informado é crianca \n");
-    }
+            printf("* Ano de nascimento : ");
+            scanf("%d", &anoNascimento);
 
+            printf("* Ano atual : ");
+            scanf("%d", &anoAtual);
+        }
+
+        idade = anoAtual - anoNascimento;
+
+        if (idade >= 60)
+        {
+            printf("* Dados informados pelo usuario *\n");
+            printf("* Ano de nascimento: %d\n", anoNascimento);
+            printf("* Ano atual: %d\n", anoAtual);
+            printf("* Idade: %d\n", idade);
+            printf("* Faixa etária - Idoso * \n");
+        }
+
+        else if (idade >= 18)
+        {
+            printf("* Dados informados pelo usuario *\n");
+            printf("* Ano de nascimento: %d\n", anoNascimento);
+            printf("* Ano atual: %d\n", anoAtual);
+            printf("* Idade: %d\n", idade);
+            printf("* Faixa etária - Adulto * \n");
+        }
+
+        else if (idade >= 16)
+        {
+            printf("* Dados informados pelo usuario *\n");
+            printf("* Ano de nascimento: %d\n", anoNascimento);
+            printf("* Ano atual: %d\n", anoAtual);
+            printf("* Idade: %d\n", idade);
+            printf("* Faixa etária - Adolescente * \n");
+        }
+
+        else
+        {
+            printf("* Dados informados pelo usuario *\n");
+            printf("* Ano de nascimento: %d\n", anoNascimento);
+            printf("* Ano atual: %d\n", anoAtual);
+            printf("* Idade: %d\n", idade);
+            printf("* Faixa etária - Crianca * \n");
+        }
+
+        printf("Deseja continuar ? [1 - SIM / 0 - NAO]: ");
+        scanf("%d", &saida);
+    } while (saida != 0);
+
+    printf("************************************* \n");
+    printf("*      ALGORITMO  -  ENCERRADO      * \n");
+    printf("************************************* \n");
     system("pause");
     return 0;
 }
