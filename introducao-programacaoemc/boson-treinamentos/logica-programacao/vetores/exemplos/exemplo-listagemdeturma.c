@@ -8,3 +8,7 @@
  * Nao aceite notas menores que 0 ou maiores que 10
  * Mostre as informacoes na tela
  */
+
+
+    return 0;
+ }

@@ -31,7 +31,7 @@ int main()
     printf("*    PALAVRAS  INFORMADAS    * \n");
     printf("****************************** \n");
 
-    for (i = 1; i < 7; i++)
+    for (i = 1; i < QTD_PALAVRAS; i++)
     {
         printf("Palavra %s informada na posicao %d\n: ", palavras[i], i);
     }
