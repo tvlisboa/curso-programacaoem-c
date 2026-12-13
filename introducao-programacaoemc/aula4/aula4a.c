@@ -91,7 +91,8 @@ int main()
     } while (saida != 0);
 
     printf("************************************* \n");
-    printf("*      ALGORITMO  -  ENCERRADO      * \n");
+    printf("*  OBRIGADO POR UTILIZAR NOSSO APP  * \n");
+    printf("*      ENCERRANDO - ALGORITMO       * \n");
     printf("************************************* \n");
     system("pause");
     return 0;
