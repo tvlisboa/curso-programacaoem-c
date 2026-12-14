@@ -1,4 +1,4 @@
-/* 
+/*
  * utilizando o switch-case
  * faca um menu onde o usuario
  * possa selecionar os dias da semana
@@ -9,14 +9,14 @@
  * 5 - opcao invalida
  */
 
- #include <stdio.h>
- #include <stdlib.h>
+#include <stdio.h>
+#include <stdlib.h>
 
- /* variaveis globais */
- int option;
+/* variaveis globais */
+int option;
 
- int main(int argc, char const *argv[])
- {
+int main(void)
+{
 
     printf("*********************************** \n");
     printf("* SELECIONE UMA DAS OPCOES ABAIXO * \n");
@@ -32,7 +32,7 @@
     {
 
     case 1:
-        system("cls");
+        system("clear");
         printf("Dias da semana selecionado[...] \n");
         printf("* SELECIONE UMA DAS OPCOES ABAIXO * \n");
         printf("*     UTILIZE O MENU A SEGUIR     * \n");
@@ -50,42 +50,54 @@
         {
 
         case 2:
-            system("cls");
+            system("clear");
             printf("* DIAS DE SEMANA SELECIONADO * \n");
             printf("* [ 2 ] - SEGUNDA-FEIRA \n");
             break;
 
         case 3:
-            system("cls");
+            system("clear");
             printf("* DIAS DE SEMANA SELECIONADO * \n");
             printf("* [ 3 ] - TERCA-FEIRA \n");
             break;
 
         case 4:
-            system("cls");
+            system("clear");
             printf("* DIAS DE SEMANA SELECIONADO * \n");
             printf("* [ 4 ] - QUARTA-FEIRA \n");
             break;
 
+        case 5:
+            system("clear");
+            printf("* DIAS DE SEMANA SELECIONADO * \n");
+            printf("* [ 5 ] - QUINTA-FEIRA \n");
+            break;
+
+        case 6:
+            system("clear");
+            printf("* DIAS DE SEMANA SELECIONADO * \n");
+            printf("* [ 6 ] - SEXTA-FEIRA \n");
+            break;
+
         case 9:
-            system("cls");
+            system("clear");
             printf("* VOLTAR * \n");
             break;
 
         case 0:
-            system("cls");
+            system("clear");
             printf("* [ 0 ] - SAIR DO APP * \n");
             break;
-        
+
         default:
-            system("cls");
+            system("clear");
             printf(" OPCAO INFORMADA É INVALIDA - TENTE NOVAMENTE \n");
             break;
         }
         break;
-    
+
     case 2:
-        system("cls");
+        system("clear");
         printf("Finais de semana selecionado[...] \n");
         printf("* SELECIONE UMA DAS OPCOES ABAIXO * \n");
         printf("*     UTILIZE O MENU A SEGUIR     * \n");
@@ -99,29 +111,29 @@
         {
 
         case 7:
-            system("cls");
+            system("clear");
             printf("* FINAIS DE SEMANA SELECIONADO * \n");
             printf("* [ 7 ] - SABADO \n");
             break;
 
         case 8:
-            system("cls");
+            system("clear");
             printf("* FINAIS DE SEMANA SELECIONADO * \n");
             printf("* [ 8 ] - DOMINGO \n");
             break;
 
-       case 9:
-            system("cls");
+        case 9:
+            system("clear");
             printf("* [ 9 ] - VOLTAR * \n");
             break;
 
         case 0:
-            system("cls");
+            system("clear");
             printf("* [ 0 ] - SAIR DO APP * \n");
             break;
-        
+
         default:
-            system("cls");
+            system("clear");
             printf(" OPCAO INFORMADA É INVALIDA - TENTE NOVAMENTE \n");
             break;
         }
@@ -129,27 +141,26 @@
         break;
 
     case 3:
-        system("cls");
+        system("clear");
         printf("Mais informacoes selecionado[...] \n");
         break;
 
     case 4:
-        system("cls");
+        system("clear");
         printf("Voltar selecionado[...] \n");
         break;
 
     case 5:
-        system("cls");
+        system("clear");
         printf("Sair[...] \n");
-    break;
+        break;
 
     default:
-        system("cls");
+        system("clear");
         printf("Opcao informada é invalida - Tente novamente \n");
         break;
     }
-    
+
     system("pause");
     return 0;
- }
- 
+}

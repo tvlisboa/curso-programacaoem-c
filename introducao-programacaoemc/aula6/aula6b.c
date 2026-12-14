@@ -1,20 +1,21 @@
 /*
-* Utilizando o switch - case 
-* Faca um menu de jogo
-* 1 - Load Game
-* 2 - Resume Game
-* 3 - Options
-* 4 - Map
-* 5 - Stats
-* 6 - Quit game
-*/
+ * Utilizando o switch - case
+ * Faca um menu de jogo
+ * 1 - Load Game
+ * 2 - Resume Game
+ * 3 - Options
+ * 4 - Map
+ * 5 - Stats
+ * 6 - Quit game
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
 
 int option;
 
-int main(int argc, char const *argv[]){
+int main(void)
+{
 
     printf("************************* \n");
     printf("*     MENU DE JOGOS     * \n");
@@ -72,7 +73,7 @@ int main(int argc, char const *argv[]){
         system("cls");
         printf("Quit Game ...\n");
         break;
-    
+
     default:
         system("cls");
         printf("Invalid Option ...\n");

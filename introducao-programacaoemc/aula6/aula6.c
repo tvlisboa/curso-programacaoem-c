@@ -1,15 +1,16 @@
 /*
-* utilizacao de variaveis globais
-* utilizacao do menu de escolha - switch-case
-*/
+ * utilizacao de variaveis globais
+ * utilizacao do menu de escolha - switch-case
+ */
 
-# include <stdio.h>
-# include <stdlib.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 /* variaveis globais */
 int option;
 
-int main(int argc, char *argv[]){
+int main(void)
+{
 
     printf("***************************** \n");
     printf("*   Sistemas Operacionais.  * \n");
@@ -23,51 +24,51 @@ int main(int argc, char *argv[]){
     printf("[ 9 ] - Mais opcoes.\n");
     printf("[ 0 ] - Sair.\n");
     scanf("%d", &option);
-    
+
     switch (option)
     {
     case 1:
-        system("cls");
-        printf("Iniciando o Windows...\n");       
+        system("clear");
+        printf("Iniciando o Windows...\n");
         break;
 
     case 2:
-        system("cls");
+        system("clear");
         printf("Iniciando o Zorin OS...\n");
         break;
 
     case 3:
-        system("cls");
+        system("clear");
         printf("Iniciando o Pop OS...\n");
         break;
 
     case 4:
-        system("cls");
+        system("clear");
         printf("Iniciando o Linux Mint...\n");
         break;
 
     case 5:
-        system("cls");
+        system("clear");
         printf("Iniciando o Steam OS...\n");
         break;
 
     case 6:
-        system("cls");
+        system("clear");
         printf("Iniciando o Mac...\n");
         break;
 
     case 9:
-        system("cls");
+        system("clear");
         printf("Mais opcoes...\n");
         break;
-    
+
     case 0:
-        system("cls");
+        system("clear");
         printf("Sair...\n");
         break;
 
     default:
-        system("cls");
+        system("clear");
         printf("Opcao invalida, tente novamente \n");
         break;
     }
