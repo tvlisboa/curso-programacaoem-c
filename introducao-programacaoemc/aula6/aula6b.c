@@ -35,48 +35,48 @@ int main(void)
     {
 
     case 1:
-        system("cls");
+        system("clear");
         printf("New game ... \n");
         break;
 
     case 2:
-        system("cls");
+        system("clear");
         printf("Loading Game ...\n");
         break;
 
     case 3:
-        system("cls");
-        printf("Resume  ...\n");
+        system("clear");
+        printf("Resume Game ...\n");
         break;
 
     case 4:
-        system("cls");
+        system("clear");
         printf("Options ...\n");
         break;
 
     case 5:
-        system("cls");
+        system("clear");
         printf("Map ...\n");
         break;
 
     case 6:
-        system("cls");
+        system("clear");
         printf("Stats ...\n");
         break;
 
     case 9:
-        system("cls");
+        system("clear");
         printf("Home ...\n");
         break;
 
     case 0:
-        system("cls");
+        system("clear");
         printf("Quit Game ...\n");
         break;
 
     default:
-        system("cls");
-        printf("Invalid Option ...\n");
+        system("clear");
+        printf("Opca Invalida ...\n");
         break;
     }
 
