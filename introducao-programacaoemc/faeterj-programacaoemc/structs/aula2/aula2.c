@@ -2,146 +2,148 @@
  * Aula 2 - Structs Aninhados
  */
 
- #include <stdio.h>
- #include <stdlib.h>
+#include <stdio.h>
+#include <stdlib.h>
 
- struct tpEndereco
- {
-    char rua[100];
-    char bairro[50];
-    char cidade[100];
-    char estado[10];
-    int cep;
-    int numero;
- };
+struct tpEndereco
+{
+   char rua[100];
+   char bairro[50];
+   char cidade[100];
+   char estado[10];
+   int cep;
+   int numero;
+   char complemento[10];
+};
 
- struct tpNascimento
- {
-    int dia;
-    int mes;
-    int ano;
- };
+struct tpNascimento
+{
+   int dia;
+   int mes;
+   int ano;
+};
 
- struct tpContato
- {
-    int telefoneFixo;
-    int telefoneMovel;
-    char email[100];
- };
- 
- 
- struct cadastroCliente
- {
-    char nomeCliente[100];
-    int cpf;
+struct tpContato
+{
+   int telefoneFixo;
+   int telefoneMovel;
+   char email[100];
+};
 
-    /* structs aninhadas internamente */
-    struct tpEndereco dadosEndereco;
-    struct tpNascimento dadosNascimento;
-    struct tpContato dadosContato;
-}cad_cliente[1];
+struct cadastroCliente
+{
+   char nomeCliente[100];
+   int cpf;
 
- int main (void){
+   /* structs aninhadas internamente */
+   struct tpEndereco dadosEndereco;
+   struct tpNascimento dadosNascimento;
+   struct tpContato dadosContato;
+} cad_cliente[2];
 
-    int i;
+int main(void)
+{
 
-    printf("*********************************** \n");
-    printf("* EXERCICIO 2 - STRUCTS ANINHADOS * \n");
-    printf("*********************************** \n");
+   int i;
 
-    printf("* INSIRA AS INFORMACOES A SEGUIR  * \n");
+   printf("*********************************** \n");
+   printf("* EXERCICIO 2 - STRUCTS ANINHADOS * \n");
+   printf("*********************************** \n");
 
-    /** FOR PARA ENTRADA DE DADOS */
+   printf("*       CADASTRO DE CLIENTES      * \n");
+   printf("* INSIRA AS INFORMACOES A SEGUIR  * \n");
 
-    for(i = 0 ; i < 1 ; i++){
+   /** FOR PARA ENTRADA DE DADOS */
 
-        printf("* INFORME O %d CLIENTE \n* " , i + 1);
-        printf("* Nome do cliente: ");
-        fflush(stdin);                      //LIMPA O BUFFER DO TECLADO
-        gets(cad_cliente[i].nomeCliente);
+   for (i = 0; i < 1; i++)
+   {
 
-        printf("* CPF: ");
-        scanf("%d", &cad_cliente[i].cpf);
+      printf("* INFORME O %d CLIENTE \n* ", i + 1);
+      printf("* Nome do cliente: ");
+      fflush(stdin); // LIMPA O BUFFER DO TECLADO
+      gets(cad_cliente[i].nomeCliente);
 
-        printf("* CEP: ");
-        scanf("%d" , &cad_cliente[i].dadosEndereco.cep);
+      printf("* CPF: ");
+      scanf("%d", &cad_cliente[i].cpf);
 
-        getchar();
+      printf("* CEP: ");
+      scanf("%d", &cad_cliente[i].dadosEndereco.cep);
 
-        printf("* RUA: ");
-        fflush(stdin);
-        gets(cad_cliente[i].dadosEndereco.rua);
+      getchar();
 
-        printf("* NUMERO: ");
-        scanf("%d" , &cad_cliente[i].dadosEndereco.numero);
+      printf("* RUA: ");
+      fflush(stdin);
+      gets(cad_cliente[i].dadosEndereco.rua);
 
-        getchar();
+      printf("* NUMERO: ");
+      scanf("%d", &cad_cliente[i].dadosEndereco.numero);
 
-        printf("* BAIRRO: ");
-        fflush(stdin);
-        gets(cad_cliente[i].dadosEndereco.bairro);
+      printf("* Complemento: ");
+      gets(cad_cliente[i].dadosEndereco.complemento);
 
-        printf("* CIDADE: ");
-        fflush(stdin);
-        gets(cad_cliente[i].dadosEndereco.cidade);
+      getchar();
 
-        printf("* ESTADO: ");
-        fflush(stdin);
-        gets(cad_cliente[i].dadosEndereco.estado);
+      printf("* BAIRRO: ");
+      fflush(stdin);
+      gets(cad_cliente[i].dadosEndereco.bairro);
 
-        printf("* DADOS DE NASCIMENTO * \n");
-        printf("* DIA DE NASCIMENTO: ");
-        scanf("%d" , &cad_cliente[i].dadosNascimento.dia);
+      printf("* CIDADE: ");
+      fflush(stdin);
+      gets(cad_cliente[i].dadosEndereco.cidade);
 
-        getchar();
-        printf("* MES DE NASCIMENTO: ");
-        scanf("%d" , &cad_cliente[i].dadosNascimento.mes);
-        
-        getchar();
-        printf("* ANO DE NASCIMENTO: ");
-        scanf("%d" , &cad_cliente[i].dadosNascimento.ano);
+      printf("* ESTADO: ");
+      fflush(stdin);
+      gets(cad_cliente[i].dadosEndereco.estado);
 
-        getchar();
+      printf("* DADOS DE NASCIMENTO * \n");
+      printf("* DIA DE NASCIMENTO: ");
+      scanf("%d", &cad_cliente[i].dadosNascimento.dia);
 
-        printf("* DADOS DE CONTATO * \n");
-        printf("* TELEFONE FIXO: ");
-        scanf("%d" , &cad_cliente[i].dadosContato.telefoneFixo);
-        
-        getchar();
-        printf("* TELEFONE MOVEL: ");
-        scanf("%d" , &cad_cliente[i].dadosContato.telefoneMovel);
-        
-        getchar();
-        printf("* EMAIL: ");
-        fflush(stdin);
-        gets(cad_cliente[i].dadosContato.email);
+      getchar();
+      printf("* MES DE NASCIMENTO: ");
+      scanf("%d", &cad_cliente[i].dadosNascimento.mes);
 
+      getchar();
+      printf("* ANO DE NASCIMENTO: ");
+      scanf("%d", &cad_cliente[i].dadosNascimento.ano);
 
-    }
+      getchar();
 
-    /** FOR PARA SAIDA DE DADOS */
-    printf("*********************************** \n");
-    printf("*  DADOS INFORMADOS PELO USUARIO  * \n");
+      printf("* DADOS DE CONTATO * \n");
+      printf("* TELEFONE FIXO: ");
+      scanf("%d", &cad_cliente[i].dadosContato.telefoneFixo);
 
-    for(i=0 ; i < 1 ; i++){
+      getchar();
+      printf("* TELEFONE MOVEL: ");
+      scanf("%d", &cad_cliente[i].dadosContato.telefoneMovel);
 
-        printf("************************* \n");
-        printf("*  DADOS DO %d CLIENTE  * \n" , i + 1);
-        printf("* NOME: %s\n" , cad_cliente[i].nomeCliente);
-        printf("* CPF: %d\n" , cad_cliente[i].cpf);
-        printf("* CEP: %d\n" , cad_cliente[i].dadosEndereco.cep);
-        printf("* RUA: %s\n" , cad_cliente[i].dadosEndereco.rua);
-        printf("* NUMERO: %d\n" , cad_cliente[i].dadosEndereco.numero);
-        printf("* BAIRRO: %s\n" , cad_cliente[i].dadosEndereco.bairro);
-        printf("* CIDADE: %s\n" , cad_cliente[i].dadosEndereco.cidade);
-        printf("* ESTADO: %s\n" , cad_cliente[i].dadosEndereco.estado);
-        printf("* TELEFONE FIXO %d\n" , cad_cliente[i].dadosContato.telefoneFixo);
-        printf("* TELEFONE MOVEL %d\n" , cad_cliente[i].dadosContato.telefoneMovel);
-        printf("* EMAIL UTIL %s\n" , cad_cliente[i].dadosContato.email);
-        printf("* DATA NASCIMENTO: %d / %d / %d\n" , cad_cliente[i].dadosNascimento.dia , cad_cliente[i].dadosNascimento.mes , cad_cliente[i].dadosNascimento.ano);
-        printf("************************* \n");
+      getchar();
+      printf("* EMAIL: ");
+      fflush(stdin);
+      gets(cad_cliente[i].dadosContato.email);
+   }
 
-    }
-    
-    return 0;
- }
+   /** FOR PARA SAIDA DE DADOS */
+   printf("*********************************** \n");
+   printf("*  DADOS INFORMADOS PELO USUARIO  * \n");
+
+   for (i = 0; i < 1; i++)
+   {
+      printf("*  DADOS DO %d CLIENTE  * \n", i + 1);
+      printf("* NOME: %s\n", cad_cliente[i].nomeCliente);
+      printf("* CPF: %d\n", cad_cliente[i].cpf);
+      printf("* CEP: %d\n", cad_cliente[i].dadosEndereco.cep);
+      printf("* RUA: %s\n", cad_cliente[i].dadosEndereco.rua);
+      printf("* NUMERO: %d\n", cad_cliente[i].dadosEndereco.numero);
+      printf("* BAIRRO: %s\n", cad_cliente[i].dadosEndereco.bairro);
+      printf("* CIDADE: %s\n", cad_cliente[i].dadosEndereco.cidade);
+      printf("* ESTADO: %s\n", cad_cliente[i].dadosEndereco.estado);
+      printf("* TELEFONE FIXO %d\n", cad_cliente[i].dadosContato.telefoneFixo);
+      printf("* TELEFONE MOVEL %d\n", cad_cliente[i].dadosContato.telefoneMovel);
+      printf("* EMAIL UTIL %s\n", cad_cliente[i].dadosContato.email);
+      printf("* DATA NASCIMENTO: %d / %d / %d\n", cad_cliente[i].dadosNascimento.dia, cad_cliente[i].dadosNascimento.mes, cad_cliente[i].dadosNascimento.ano);
+      printf("************************* \n");
+   }
+
+   return 0;
+}
