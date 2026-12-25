@@ -1,31 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- titulo do documento e o icone relativo -->
     <title>Kitty Food</title>
+    <link rel="icon" type="image/png" href="../assets/orange-cat-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- css externo -->
     <link rel="stylesheet" href="../css/main.css">
 </head>
+
 <body>
     
     <div class="wrap">
         <header>
+
+            <!-- Menu de navegacao - lado esquerdo -->
             <div class="header-left">
                 <a href="index.html">
                     <img src="../images/logo.svg" alt="Friskay Logo">
                 </a>
+                <!-- nao ira aprecer quando for mobile -->
                 <div class="divider hide-mobile"></div>
                 <a href="#" class="home hide-mobile">Home</a>
             </div>
 
+            <!-- local de navegacao -->
             <nav>
                 <a href="#" class="menu-open hide-desktop">
                     <img src="../images/menu.svg" alt="Open menu">
                 </a>
 
+                <!-- Menu de navegacao - lado direito -->
                 <ul>
                     <li class="hide-desktop">
                         <a href="#" class="menu-close">
@@ -34,22 +45,27 @@
                     </li>
 
                     <li>
-                        <a href="#">Our Food</a>
+                        <a href="https://www.mars.com/pt-br/our-brands" target="_blank">Our Food</a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.mars.com/our-brands/petcare" target="_blank">Ingredients</a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.mars.com/about/the-five-principles" target="_blank">Studies</a>
                     </li>
                     <li>
-                        <a href="#">Ingredients</a>
+                        <a href="https://www.mars.com/about" target="_blank">About Us</a>
                     </li>
-                    <li>
-                        <a href="#">Studies</a>
-                    </li>
-                    <li>
-                        <a href="#">FAQ</a>
-                    </li>
+
                 </ul>
             </nav>
+
         </header>
 
         <main>
+            <!-- texto principal + gato png -->
             <h1>Your cat will go <img src="../images/bonkers.svg" alt="Text that says bonkers"></h1>
             <p class="subhead">
                 ..for the world’s best testing cat food, sourced with 
@@ -69,6 +85,6 @@
     </div>
 
     <script src="../javascript/script.js"></script>
-    
+
 </body>
 </html>
