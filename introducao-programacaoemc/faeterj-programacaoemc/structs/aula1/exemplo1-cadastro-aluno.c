@@ -10,14 +10,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/* definicao da struct com os tipo de dados - com diversos tipos de dados */
 struct cadastro_aluno
 {
     char nome[100];
     char matricula[15];
+    char materia[15];
     int idade;
     double notas[4];
 };
 
+/* criacao da struct para poder utilizar */
 struct cadastro_aluno alunos;
 
 int main(void)
@@ -36,6 +39,9 @@ int main(void)
 
     printf("* Matricula: ");
     fgets(alunos.matricula, 15, stdin);
+
+    printf("* Materia: ");
+    fgets(alunos.materia, 15, stdin);
 
     getchar();
 
@@ -56,7 +62,9 @@ int main(void)
     printf("********************************** \n");
     printf("* Nome: %s", alunos.nome);
     printf("* Matricula: %s", alunos.matricula);
+    printf("* Materia: %s", alunos.materia);
     printf("* Idade: %d\n", alunos.idade);
+
     printf("* Notas informadoas * \n");
     for (i = 0; i < 4; i++)
     {
