@@ -7,6 +7,8 @@
  * Materia:
  * Notas:
  * Calcule sua media.
+ * E verifique se o aluno
+ * Esta aprovado - recuperacao - reprovado
  */
 
 #include <stdio.h>
@@ -54,18 +56,12 @@ int main()
     /* for para entrada de 4 notas validas */
     printf("* INFORME AS 4 NOTAS A SEGUIR *");
 
-    do
+    for (i = 0; i < 4; i++)
     {
-        printf("Dados informados estao incorretos, por favor tente novamente \n");
+        printf("Digite %d informada %.2lf\n", i + 1, dadosCadastrais.notas[i]);
 
-        for (i = 0; i < 4; i++)
-        {
-            printf("Digite %d informada %.2lf\n", i + 1, dadosCadastrais.notas[i]);
-
-            soma = soma + dadosCadastrais.notas[i];
-        }
-
-    } while (dadosCadastrais.notas[i] < 0 || dadosCadastrais.notas[i] > 10);
+        soma = soma + dadosCadastrais.notas[i];
+    }
 
     media = soma / 4;
 
