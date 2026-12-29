@@ -27,7 +27,7 @@ struct cadastroAluno
 /* utilizacao da struct */
 struct cadastroAluno dadosCadastrais;
 
-int main()
+int main(void)
 {
 
     int i;
@@ -58,7 +58,8 @@ int main()
 
     for (i = 0; i < 4; i++)
     {
-        printf("Digite %d informada %.2lf\n", i + 1, dadosCadastrais.notas[i]);
+        printf("Digite a %d nota: ", i + 1);
+        sscanf("%lf", &dadosCadastrais.notas[i]);
 
         soma = soma + dadosCadastrais.notas[i];
     }
