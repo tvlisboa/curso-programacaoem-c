@@ -6,11 +6,23 @@
 
 int main(void)
 {
-    // solicitar dois numneros ao usuario para treinar com ponteiros
-    int numero1;
-    int numero2;
+    int numero1; // variaveis de entradas
+    int numero2; // variaveis de entradas
 
-    printf
+    // declaracao dos ponteiros - ponteiro -> ponteiro
+    int *ptrx1;  // ponteiro 1 que ira direcionar para numero1
+    int **ptrx2; // ponteiro 2 que ira direcionar para numero2
 
-        return 0;
+    printf("****************************************** \n");
+    printf("*  EXEMPLO 2 - PONTEIROS PARA PONTEIROS  * \n");
+    printf("*  DIGITE DOIS NUMEROS INTEIROS A SEGUIR * \n");
+    printf("* Numero 1: ");
+    scanf("%d", &numero1);
+
+    printf("* Numero 2: ");
+    scanf("%d", &numero2);
+
+    printf("\n");
+
+    return 0;
 }

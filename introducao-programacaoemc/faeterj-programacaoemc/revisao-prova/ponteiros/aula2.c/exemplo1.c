@@ -35,6 +35,12 @@ int main(void)
     printf("* Endereco de memoria do ponteiro ptrx: %x\n", &ptrx);                         // vai mostrar o valor em memoria do ponteiro ptrx
 
     /* utilizacao do ponteiro apontando para o ponteiro  */
+    **pptrx = **pptrx + 10; // incrementa o valor a variavel
 
+    printf("\n");
+    printf("* Valor da variavel numero1: %d\n", numero1);  // imprimir o valor da variavel numero1 ja incrementada
+    printf("* Endereco apontado po **PPRTX: %x\n", pptrx); // vai apontar pra memoria do ponteiro ptrx
+    printf("* Valor da variavel NUMERO 1 - ponteiro pptrx esta apontando por referencia %d\n", **pptrx);
+    printf("* Endereco em memoria da variavel **PPTRX: %x\n", &pptrx);
     return 0;
 }
