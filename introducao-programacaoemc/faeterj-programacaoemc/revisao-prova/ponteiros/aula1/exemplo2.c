@@ -26,8 +26,10 @@ int main(void)
     /* teste de saida de dados */
     printf("********************************************* \n");
     printf("* DADOS UTILIZADOS PELO USUARIO - PONTEIROS * \n");
-    printf("* Numero informado: %d\n", numero1);
-    printf("* Endereco da variavel em memoria: %x\n", &numero1);
-    printf("* Endereco do ponteiro em memoria %x\n", ptr);
+    printf("* Numero informado: %d\n", numero1);                 // dado informado pelo usuario
+    printf("* Endereco da variavel em memoria: %x\n", &numero1); // endereco da variavel em memoria
+    printf("* Endereco do ponteiro em memoria: %x\n", ptr);      // ponteiro vai mostrar o endereco em memoria da variavel
+    printf("* Conteudo da variavel em ponteiro: %d\n", *ptr);    // aponta para o conteudo da variavel
+
     return 0;
 }
